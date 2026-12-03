@@ -1,0 +1,12 @@
+{
+  "name": "shelfxray",
+  "description": "ShelfXray plugins for Claude: quick-commerce shelf data for Blinkit, Zepto and Swiggy Instamart.",
+  "owner": { "name": "ShelfXray", "url": "https://shelfxray.in" },
+  "plugins": [
+    {
+      "name": "shelfxray",
+      "source": "./plugins/shelfxray",
+      "description": "Audit a brand or category on Blinkit, Zepto and Instamart (Bengaluru, Delhi NCR): rank, store coverage, sponsored slot owners. Free, dated, read-only."
+    }
+  ]
+}

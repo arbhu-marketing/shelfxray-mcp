@@ -30,6 +30,8 @@ Shelf reads were taken between **23 July and 1 August 2026**. Each row carries i
 claude mcp add --transport http shelfxray https://mcp.shelfxray.in/mcp
 ```
 
+Claude Code plugin: `/plugin install shelfxray --marketplace arbhu-marketing/shelfxray-mcp`
+
 ### Claude (claude.ai and Claude Desktop)
 
 Open Settings, then Connectors, then **Add custom connector**. Name it `ShelfXray` and paste `https://mcp.shelfxray.in/mcp`. Leave authentication empty.

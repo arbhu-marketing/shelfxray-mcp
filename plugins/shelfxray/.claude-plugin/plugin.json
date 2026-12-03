@@ -1,0 +1,22 @@
+{
+  "name": "shelfxray",
+  "displayName": "ShelfXray quick-commerce shelf data",
+  "version": "1.0.0",
+  "description": "Audit how a brand or category shows up on Blinkit, Zepto and Swiggy Instamart in Bengaluru and Delhi NCR: search rank, store coverage and who owns the sponsored slots, from a free, dated, read-only shelf snapshot.",
+  "author": {
+    "name": "ShelfXray",
+    "url": "https://shelfxray.in"
+  },
+  "homepage": "https://shelfxray.in/mcp",
+  "repository": "https://github.com/arbhu-marketing/shelfxray-mcp",
+  "license": "MIT",
+  "keywords": [
+    "quick-commerce",
+    "blinkit",
+    "zepto",
+    "instamart",
+    "retail-analytics",
+    "india"
+  ],
+  "privacyPolicyUrl": "https://shelfxray.in/privacy"
+}
