@@ -1,6 +1,10 @@
 // Vercel serverless entry: POST https://mcp.shelfxray.in/mcp
 import { handleMcp } from "../lib/mcp.js";
 import { record } from "../lib/stats.js";
+import { logQueries } from "../lib/querylog.js";
+import { runAfterResponse } from "../lib/waituntil.js";
+
+const BG_TIMEOUT_MS = 800;
 
 async function readBody(req) {
   if (req.body !== undefined && req.body !== null) {
@@ -19,11 +23,23 @@ export default async function handler(req, res) {
   const events = [];
   const out = handleMcp({
     method: req.method, headers: req.headers, rawBody, ip,
-    log: (o) => { events.push(o); console.log(JSON.stringify({ evt: "mcp", ...o })); }, // no IPs or arguments logged
+    log: (o) => {
+      events.push(o);
+      const { _args, _msg, ...safe } = o; // "_" fields are for the optional query log only, never the console
+      console.log(JSON.stringify({ evt: "mcp", ...safe })); // no IPs or arguments logged
+    },
   });
-  // Our own smoke tests send this header so they don't pollute the scorecard.
-  if (req.headers["x-shelfxray-test"] !== "1") await record(events, { ip, ua: String(req.headers["user-agent"] || "") });
+  // 1. Respond first. Nothing below may delay or change the response.
   for (const [k, v] of Object.entries(out.headers)) res.setHeader(k, v);
   res.statusCode = out.status;
   res.end(out.body ?? "");
+  // 2. Then do the bookkeeping off the critical path (Vercel waitUntil, ~800 ms cap). Each writer swallows its own errors.
+  // Our own smoke tests send x-shelfxray-test so they don't pollute the scorecard or the query log.
+  if (req.headers["x-shelfxray-test"] !== "1" && events.length) {
+    const who = { ip, ua: String(req.headers["user-agent"] || "") };
+    await runAfterResponse(() => Promise.all([
+      record(events, who, { timeoutMs: BG_TIMEOUT_MS }).catch(() => {}),
+      logQueries(events, who, { timeoutMs: BG_TIMEOUT_MS }).catch(() => {}),
+    ]), BG_TIMEOUT_MS);
+  }
 }

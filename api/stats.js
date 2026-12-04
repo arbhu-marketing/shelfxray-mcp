@@ -1,13 +1,11 @@
 // Private scorecard read: GET https://mcp.shelfxray.in/stats  with header  Authorization: Bearer <MCP_STATS_TOKEN>
-import { timingSafeEqual } from "node:crypto";
+import { authorized } from "../lib/auth.js";
 import { readStats, ENABLED } from "../lib/stats.js";
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex");
-  const want = process.env.MCP_STATS_TOKEN || "";
-  const got = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-  const ok = want.length >= 32 && got.length === want.length && timingSafeEqual(Buffer.from(got), Buffer.from(want));
+  const ok = authorized(req);
   if (!ok) { res.statusCode = 404; return res.end("Not found"); }
   if (!ENABLED) { res.statusCode = 503; return res.end(JSON.stringify({ error: "stats store not configured" })); }
   try {
