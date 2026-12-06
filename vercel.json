@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "regions": ["bom1"],
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/stats", "destination": "/api/stats" }
+  ],
+  "functions": {
+    "api/mcp.js": { "maxDuration": 10, "includeFiles": "data/**" },
+    "api/stats.js": { "maxDuration": 10 }
+  },
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] }]
+}

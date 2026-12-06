@@ -16,7 +16,7 @@ Official MCP Registry: [`in.shelfxray/shelf-data`](https://registry.modelcontext
 
 Glama connector: [in.shelfxray/shelf-data](https://glama.ai/mcp/connectors/in.shelfxray/shelf-data)
 
-This repository is documentation only. It holds install snippets, `server.json`, `.mcp.json`, the logo and the licence for these docs. It does not contain server source code or any client data.
+This repository holds the MCP server source, install snippets, `server.json`, `.mcp.json`, the Claude plugin under `plugins/shelfxray`, the logo and the licence. It does not contain any client data.
 
 ## Read this first: the data is a cached snapshot, not live
 

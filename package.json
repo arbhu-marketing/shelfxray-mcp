@@ -1,0 +1,9 @@
+{
+  "name": "shelfxray-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, no-auth, read-only MCP server over the public Dark Store Index quick-commerce shelf dataset (CC BY 4.0).",
+  "scripts": { "test": "node test/smoke.mjs" },
+  "engines": { "node": ">=20" }
+}
