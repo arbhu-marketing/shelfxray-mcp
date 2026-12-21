@@ -8,7 +8,7 @@ There is no account and no API key. The transport is Streamable HTTP. The polite
 
 **Server URL:** `https://mcp.shelfxray.in/mcp`
 
-Install page: [shelfxray.in/mcp](https://shelfxray.in/mcp)
+Install page: [shelfxray.in/mcp](https://shelfxray.in/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=directory_listing)
 
 Agent install file: [llms-install.md](llms-install.md)
 
@@ -99,11 +99,11 @@ The files in this repository (docs, `server.json`, logo) are licensed under the 
 
 The server needs no account. To count use, it keeps anonymous daily counters of distinct clients, successful and failed calls, and calls per tool. A client is counted by a one-way hash of its IP address and user agent, mixed with a random secret that changes every 7 days and is deleted after 15 days, so the hash cannot be turned back into an IP or linked across weeks. Raw IP addresses, user agents and the questions you send (tool arguments) are not stored. Counters are kept for up to 400 days. Rate limiting uses the IP in memory for one minute and never writes it down.
 
-The full policy is at [shelfxray.in/privacy](https://shelfxray.in/privacy).
+The full policy is at [shelfxray.in/privacy](https://shelfxray.in/privacy?utm_source=github.com&utm_medium=referral&utm_campaign=directory_listing).
 
 ## Links
 
-- Docs: https://shelfxray.in/mcp
-- Privacy: https://shelfxray.in/privacy
+- Docs: https://shelfxray.in/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=directory_listing
+- Privacy: https://shelfxray.in/privacy?utm_source=github.com&utm_medium=referral&utm_campaign=directory_listing
 - Official registry: https://registry.modelcontextprotocol.io/v0.1/servers?search=in.shelfxray
 - Contact: hello@shelfxray.in
